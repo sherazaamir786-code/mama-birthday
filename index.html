@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mama ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(120deg, #fde2e4, #fadadd);
+    overflow: hidden;
+    transition: background 1s, color 1s;
+    color: #333;
+  }
+  body.night {
+    background: radial-gradient(circle at top, #00111a, #000);
+    color: #fff;
+  }
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+  }
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    margin-bottom: 0.5em;
+  }
+  .message {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: 20px auto;
+    white-space: pre-line;
+  }
+  .hidden { display: none; }
+  .button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background: #ff6f91;
+    color: white;
+    transition: 0.3s;
+  }
+  .button:hover { background: #ff8fab; }
+  .cake {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    background: #f2a07b;
+    border-radius: 12px 12px 0 0;
+    margin-top: 20px;
+    animation: appear 1s ease-in;
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .layer {
+    position: absolute;
+    width: 100%;
+    height: 22px;
+    background: #8b5e3c;
+    bottom: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  .candles {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+  }
+  .candle {
+    width: 10px;
+    height: 40px;
+    background: #ffd1dc;
+    border-radius: 3px;
+    position: relative;
+  }
+  .flame {
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, yellow 40%, orange 60%, transparent 70%);
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    left: 0;
+    animation: flicker 0.3s infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.2); opacity: 0.8; }
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="surprise">
+  <h1>🎁 Ek Pyari Si Surprise</h1>
+  <p class="message">Duniya ki sab se khaas shakhs ke liye ❤️</p>
+  <button class="button" onclick="showIntro()">Open</button>
+</div>
+
+<div class="container hidden" id="intro">
+  <h1>🌸 Happy Birthday Mama 🌸</h1>
+  <button class="button" onclick="startCelebration()">Open Your Card</button>
+</div>
+
+<div class="container hidden" id="card">
+  <h1 id="greeting"></h1>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="layer"></div>
+  </div>
+  <button class="button" id="blowBtn" onclick="blowCandles()">Blow the Candles 🎂</button>
+  <p class="message hidden" id="wishText">Dil se dua mango Mama 🤍</p>
+  <p class="message hidden" id="specialMessage">
+Mama ❤️
+
+Aap sirf meri maa nahi balkay meri zindagi ki sab se bari rehmat ho.
+Aap ki duaon, muhabbat aur qurbani ke baghair main aaj kuch bhi nahi hota.
+
+Allah aap ko hamesha sehat, lambi zindagi aur dil ka sukoon ata farmaye.
+Aap ka har din khushi se bhara ho aur har musibat aap se door rahe.
+
+Happy Birthday Mama 🌸
+Main hamesha aap se be-inteha mohabbat karta hoon 🤍
+  </p>
+  <button class="button" onclick="toggleTheme()">Night / Day Mode 🌙</button>
+</div>
+
+<audio id="bgMusic" src="https://cdn.pixabay.com/audio/2023/03/27/audio_6c7b4e7a4a.mp3" loop></audio>
+<canvas id="fireworks"></canvas>
+
+<script>
+const name = "Mama";
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let fireworks = [];
+let fireworkInterval;
+
+function showIntro() {
+  document.getElementById('surprise').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+}
+
+function startCelebration() {
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('card').classList.remove('hidden');
+  document.getElementById('greeting').innerText = `Happy Birthday ${name} ❤️`;
+  document.getElementById('bgMusic').play();
+  createCake();
+}
+
+function createCake() {
+  const candlesContainer = document.getElementById('candles');
+  candlesContainer.innerHTML = '';
+  for(let i=0; i<3; i++) {
+    const candle = document.createElement('div');
+    candle.classList.add('candle');
+    const flame = document.createElement('div');
+    flame.classList.add('flame');
+    candle.appendChild(flame);
+    candlesContainer.appendChild(candle);
+  }
+}
+
+function blowCandles() {
+  document.querySelectorAll('.flame').forEach(f => f.style.display = 'none');
+  document.getElementById('blowBtn').classList.add('hidden');
+  document.getElementById('wishText').classList.remove('hidden');
+
+  setTimeout(() => {
+    document.getElementById('wishText').classList.add('hidden');
+    document.getElementById('specialMessage').classList.remove('hidden');
+    startFireworks();
+  }, 3000);
+}
+
+function startFireworks() {
+  fireworkInterval = setInterval(() => {
+    fireworks.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height,
+      vy: Math.random() * -8 - 4,
+      particles: []
+    });
+  }, 250);
+  drawFireworks();
+  setTimeout(() => clearInterval(fireworkInterval), 6000);
+}
+
+function drawFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  fireworks.forEach((f, i) => {
+    f.y += f.vy;
+    ctx.fillStyle = 'white';
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    if (f.y < canvas.height / 2) {
+      for (let j = 0; j < 25; j++) {
+        f.particles.push({
+          x: f.x,
+          y: f.y,
+          vx: Math.random() * 6 - 3,
+          vy: Math.random() * 6 - 3,
+          alpha: 1
+        });
+      }
+      fireworks.splice(i, 1);
+    }
+    f.particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.02;
+      ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  });
+  requestAnimationFrame(drawFireworks);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('night');
+}
+</script>
+</body>
+</html>
